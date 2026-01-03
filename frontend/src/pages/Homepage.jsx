@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const HomePage = () => {
   const [user, setUser] = useState("");
+  useEffect(() => {
+    fetchData();
+  }, []);
   const fetchData = async () => {
     try {
       const response = await fetch('/api/user');
@@ -13,7 +16,6 @@ const HomePage = () => {
       console.error('Error fetching data:', error);
     }
   };
-  fetchData();
   return (
     <div>
       <h1>Welcome to the Home Page</h1>
